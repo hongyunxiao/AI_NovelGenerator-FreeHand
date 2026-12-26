@@ -10,7 +10,8 @@ from backend.api.contracts import ObjectIdString
 from backend.llm.schemas.writing_pydantic import WritingSelectionV1
 
 
-AGENT_TOOL_NAMES = ("get_scope", "list_directory", "search_book", "search_entities", "read_entity", "read_volume_state", "read_previous", "load_skill")
+AGENT_TOOL_NAMES = ("get_scope", "list_directory", "search_book", "search_entities", "read_entity", "read_volume_state", "read_previous", "load_skill", "manage_context")
+CLASSIC_AGENT_TOOL_NAMES = ("get_scope", "list_directory", "search_book", "search_entities", "read_entity", "read_volume_state", "read_previous", "load_skill")
 ENTITY_KINDS = ("character", "faction", "location", "item", "world_rule")
 EntityKind = Literal["character", "faction", "location", "item", "world_rule"]
 
@@ -52,14 +53,16 @@ class AgentNodeConfigV1(AgentModel):
     model: str = ""
     parameters: dict[str, Any] = Field(default_factory=dict)
     timeout_seconds: int | None = Field(default=None, gt=0)
-    max_rounds: int = Field(default=8, ge=1, le=8)
-    max_tool_calls: int = Field(default=24, ge=1, le=24)
+    harness_mode: Literal["classic", "freehand"] = "classic"
+    enable_meter: bool = False
+    max_rounds: int = Field(default=8, ge=1, le=32)
+    max_tool_calls: int = Field(default=24, ge=1, le=96)
     deduplicate_tool_budget: bool = False
     reference_unchanged_entities: bool = False
     index_structural_context: bool = False
     index_plot_children: bool = False
     chapter_context_version: Literal[1] | None = Field(default=None, exclude_if=lambda value: value is None)
-    tools: list[Literal["get_scope", "list_directory", "search_book", "search_entities", "read_entity", "read_volume_state", "read_previous", "load_skill"]] = Field(default_factory=lambda: list(AGENT_TOOL_NAMES), min_length=1, max_length=8)
+    tools: list[Literal["get_scope", "list_directory", "search_book", "search_entities", "read_entity", "read_volume_state", "read_previous", "load_skill", "manage_context"]] = Field(default_factory=lambda: list(CLASSIC_AGENT_TOOL_NAMES), min_length=1, max_length=9)
     skills: list[AgentSkillV1] = Field(default_factory=lambda: [AgentSkillV1.model_validate(value) for value in DEFAULT_AGENT_SKILLS], max_length=20)
     schema_defs: dict[str, Any] = Field(default_factory=dict)
 

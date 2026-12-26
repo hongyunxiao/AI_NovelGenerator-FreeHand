@@ -496,6 +496,12 @@
       "recoveryBoundary": "已完成的整理和生成不会重跑，完成的候选可重新取回。未完成调用的丢失回复可能再次计费。记录在停止或完成后保留 30 分钟；刷新页面或重启服务后不可恢复。",
       "continuationExpired": "这次生成已过期或不可恢复。请先放弃本轮，再开始新的生成。",
       "continuationChanged": "当前卷、篇章或生成位置已变化，请重新整理。",
+      "harness_mode": "运行模式",
+      "harnessModes": {
+        "classic": "经典模式（强规则护栏，适合弱模型）",
+        "freehand": "FreeHand 模式（极简提示 + 自主上下文管理，适合前沿模型）"
+      },
+      "enable_meter": "每轮反馈上下文、Token、费用与耗时计量表（Meter）",
       "max_rounds": "最多轮次",
       "max_tool_calls": "最多工具调用",
       "tools": "可读取的资料",
@@ -515,6 +521,7 @@
         "read_volume_state": "读取卷内状态",
         "read_previous": "读取已写前文",
         "load_skill": "使用技能",
+        "manage_context": "自主管理上下文（查看/裁剪历史）",
         "finish_preparation": "完成资料整理",
         "search_book": "搜索规划和前文"
       },

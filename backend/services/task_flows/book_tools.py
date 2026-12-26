@@ -98,8 +98,13 @@ class ReadPreviousArgs(AgentModel):
     """从当前位置往前分页阅读，不能越过当前写作边界。"""
 
     offset: int = Field(default=0, ge=0, le=10000)
-    limit: int = Field(default=1, ge=1, le=5)
-    excerpt_characters: int = Field(default=6000, ge=500, le=12000)
+    limit: int = Field(default=1, ge=1, le=10)
+    excerpt_characters: int = Field(default=6000, ge=500, le=50000)
+    full_chapter: bool = Field(
+        default=False,
+        exclude_if=lambda value: not value,
+        description="为 true 时按整章阅读前文（单章上限 50000 字），而非仅读取尾段片段。",
+    )
 
 
 BOOK_TOOL_MODELS = {
@@ -109,7 +114,7 @@ BOOK_TOOL_MODELS = {
     "search_entities": (SearchEntityArgs, "在本书可用角色、势力、地点、物品或规则中检索普通文字，空文字用于浏览；采用前须 read_entity。"),
     "read_entity": (ReadEntityArgs, "读取已知业务 ID 的完整可用实体资料；不存在的 ID 不会返回。"),
     "read_volume_state": (ReadVolumeStateArgs, "先调用 read_entity，使用其实际返回的角色或势力 ID 读取当前卷状态及有效关系；分别提供分页信息。"),
-    "read_previous": (ReadPreviousArgs, "倒序读取当前位置以前已写正文的末尾片段，绝不返回未来或当前章正文。"),
+    "read_previous": (ReadPreviousArgs, "倒序读取当前位置以前已写正文（支持 tail 片段或 full_chapter=true 整章阅读），绝不返回未来或当前章正文。"),
 }
 
 
@@ -480,10 +485,13 @@ class BookTools:
                 items = []
                 for document in written[args["offset"]:args["offset"] + args["limit"]]:
                     value = self._remember("chapter", document)
-                    value.update(excerpt=document["content"][-args["excerpt_characters"]:], truncated=len(document["content"]) > args["excerpt_characters"], content_fingerprint=canonical_request_hash(document["content"]), content_semantics="design_plan_with_prior_text")
+                    content = document["content"]
+                    max_chars = 50000 if args.get("full_chapter") else args["excerpt_characters"]
+                    excerpt = content[-max_chars:] if len(content) > max_chars else content
+                    value.update(excerpt=excerpt, truncated=len(content) > max_chars, content_fingerprint=canonical_request_hash(content), content_semantics="design_plan_with_prior_text")
                     if self.chapter_local:
-                        value["excerpt_start"] = len(document["content"]) - len(value["excerpt"])
-                    key = f'{value["id"]}:{value["excerpt_start"]}:{len(document["content"])}' if self.chapter_local else value["id"]
+                        value["excerpt_start"] = len(content) - len(excerpt)
+                    key = f'{value["id"]}:{value["excerpt_start"]}:{len(content)}' if self.chapter_local else value["id"]
                     self.previous_text[key] = value
                     items.append(value)
                 # 先后次序和已写章节集合也属于读取依据；新的前章会使旧候选过期。

@@ -163,6 +163,7 @@ class GeminiClient(BaseLLMClient):
             return TokenUsage()
         return TokenUsage(
             input_tokens=getattr(usage_metadata, "prompt_token_count", 0) or 0,
+            cached_input_tokens=getattr(usage_metadata, "cached_content_token_count", 0) or 0,
             output_tokens=(getattr(usage_metadata, "candidates_token_count", 0) or 0) + (getattr(usage_metadata, "thoughts_token_count", 0) or 0),
             total_tokens=getattr(usage_metadata, "total_token_count", 0) or 0,
         )

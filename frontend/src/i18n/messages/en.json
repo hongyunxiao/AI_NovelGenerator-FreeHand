@@ -496,6 +496,12 @@
       "recoveryBoundary": "Completed preparation and generation are retained; finished candidates can be retrieved again. Unfinished calls with lost replies may be billed again. Records expire 30 minutes after stopping or completing. Page reload or server restart ends recovery.",
       "continuationExpired": "This generation has expired or cannot resume. Discard this run before starting a new generation.",
       "continuationChanged": "The volume, arc, or generation target has changed. Start preparation again.",
+      "harness_mode": "Harness mode",
+      "harnessModes": {
+        "classic": "Classic (prescriptive guidance for weaker models)",
+        "freehand": "FreeHand (minimal prompt + self-managed context for frontier models)"
+      },
+      "enable_meter": "Enable per-turn context, token, cost & time meter",
       "max_rounds": "Maximum rounds",
       "max_tool_calls": "Maximum tool calls",
       "tools": "Available reading tools",
@@ -515,6 +521,7 @@
         "read_volume_state": "Read volume states",
         "read_previous": "Read previous writing",
         "load_skill": "Use skill",
+        "manage_context": "Manage context (inspect/prune history)",
         "finish_preparation": "Finish preparation",
         "search_book": "Search plans and previous text"
       },

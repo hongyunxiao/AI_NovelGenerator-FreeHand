@@ -1,0 +1,213 @@
+{
+  "generated_at": "2026-12-26T07:50:18.066569+00:00",
+  "mode": "simulated",
+  "static_topology_and_prompt": {
+    "tasks": [
+      {
+        "task": "write_chapter_by_ai",
+        "classic": {
+          "total_nodes": 6,
+          "llm_nodes": 1,
+          "llm_prompt_chars": 1044,
+          "agent_system_chars": 1586,
+          "agent_prompt_chars": 536,
+          "total_static_chars": 3166
+        },
+        "freehand": {
+          "total_nodes": 6,
+          "llm_nodes": 1,
+          "llm_prompt_chars": 351,
+          "agent_system_chars": 594,
+          "agent_prompt_chars": 79,
+          "total_static_chars": 1024
+        },
+        "prompt_reduction_pct": 67.7,
+        "llm_nodes_saved": 0
+      },
+      {
+        "task": "create_novel_by_ai",
+        "classic": {
+          "total_nodes": 6,
+          "llm_nodes": 4,
+          "llm_prompt_chars": 2477,
+          "agent_system_chars": 0,
+          "agent_prompt_chars": 0,
+          "total_static_chars": 2477
+        },
+        "freehand": {
+          "total_nodes": 3,
+          "llm_nodes": 1,
+          "llm_prompt_chars": 243,
+          "agent_system_chars": 0,
+          "agent_prompt_chars": 0,
+          "total_static_chars": 243
+        },
+        "prompt_reduction_pct": 90.2,
+        "llm_nodes_saved": 3
+      },
+      {
+        "task": "plan_chapters_by_ai",
+        "classic": {
+          "total_nodes": 10,
+          "llm_nodes": 2,
+          "llm_prompt_chars": 1874,
+          "agent_system_chars": 1159,
+          "agent_prompt_chars": 94,
+          "total_static_chars": 3127
+        },
+        "freehand": {
+          "total_nodes": 9,
+          "llm_nodes": 1,
+          "llm_prompt_chars": 195,
+          "agent_system_chars": 570,
+          "agent_prompt_chars": 101,
+          "total_static_chars": 866
+        },
+        "prompt_reduction_pct": 72.3,
+        "llm_nodes_saved": 1
+      },
+      {
+        "task": "plan_scenes_by_ai",
+        "classic": {
+          "total_nodes": 10,
+          "llm_nodes": 2,
+          "llm_prompt_chars": 1885,
+          "agent_system_chars": 1157,
+          "agent_prompt_chars": 92,
+          "total_static_chars": 3134
+        },
+        "freehand": {
+          "total_nodes": 9,
+          "llm_nodes": 1,
+          "llm_prompt_chars": 189,
+          "agent_system_chars": 568,
+          "agent_prompt_chars": 101,
+          "total_static_chars": 858
+        },
+        "prompt_reduction_pct": 72.6,
+        "llm_nodes_saved": 1
+      },
+      {
+        "task": "plan_arcs_by_ai",
+        "classic": {
+          "total_nodes": 10,
+          "llm_nodes": 2,
+          "llm_prompt_chars": 1860,
+          "agent_system_chars": 1160,
+          "agent_prompt_chars": 90,
+          "total_static_chars": 3110
+        },
+        "freehand": {
+          "total_nodes": 9,
+          "llm_nodes": 1,
+          "llm_prompt_chars": 190,
+          "agent_system_chars": 571,
+          "agent_prompt_chars": 101,
+          "total_static_chars": 862
+        },
+        "prompt_reduction_pct": 72.3,
+        "llm_nodes_saved": 1
+      },
+      {
+        "task": "generate_volume_plot_by_ai",
+        "classic": {
+          "total_nodes": 7,
+          "llm_nodes": 2,
+          "llm_prompt_chars": 1813,
+          "agent_system_chars": 1167,
+          "agent_prompt_chars": 101,
+          "total_static_chars": 3081
+        },
+        "freehand": {
+          "total_nodes": 6,
+          "llm_nodes": 1,
+          "llm_prompt_chars": 151,
+          "agent_system_chars": 555,
+          "agent_prompt_chars": 57,
+          "total_static_chars": 763
+        },
+        "prompt_reduction_pct": 75.2,
+        "llm_nodes_saved": 1
+      },
+      {
+        "task": "generate_arc_plot_by_ai",
+        "classic": {
+          "total_nodes": 7,
+          "llm_nodes": 2,
+          "llm_prompt_chars": 1763,
+          "agent_system_chars": 1164,
+          "agent_prompt_chars": 98,
+          "total_static_chars": 3025
+        },
+        "freehand": {
+          "total_nodes": 6,
+          "llm_nodes": 1,
+          "llm_prompt_chars": 151,
+          "agent_system_chars": 552,
+          "agent_prompt_chars": 57,
+          "total_static_chars": 760
+        },
+        "prompt_reduction_pct": 74.9,
+        "llm_nodes_saved": 1
+      }
+    ],
+    "summary": {
+      "total_classic_llm_nodes": 15,
+      "total_freehand_llm_nodes": 7,
+      "llm_node_reduction_pct": 53.3,
+      "total_classic_static_chars": 21120,
+      "total_freehand_static_chars": 5376,
+      "overall_prompt_reduction_pct": 74.5
+    }
+  },
+  "agent_multi_round_efficiency": {
+    "model": "gemini-4-neon",
+    "classic": {
+      "rounds": 5,
+      "cumulative_input_tokens": 51965,
+      "cumulative_cached_tokens": 21796,
+      "cumulative_output_tokens": 1100,
+      "peak_context_chars": 36996,
+      "final_turn_context_chars": 36996,
+      "per_turn_context_chars": [
+        15041,
+        21502,
+        25636,
+        35931,
+        36996
+      ],
+      "estimated_cost_usd": 0.110276,
+      "early_clue_recalled": false,
+      "server_audit_reads_count": 6,
+      "meter_emitted": false,
+      "pruned_chars_saved": 0
+    },
+    "freehand": {
+      "rounds": 5,
+      "cumulative_input_tokens": 40975,
+      "cumulative_cached_tokens": 21548,
+      "cumulative_output_tokens": 1100,
+      "peak_context_chars": 31896,
+      "final_turn_context_chars": 19154,
+      "per_turn_context_chars": [
+        14532,
+        20920,
+        20027,
+        31896,
+        19154
+      ],
+      "estimated_cost_usd": 0.078013,
+      "early_clue_recalled": true,
+      "server_audit_reads_count": 6,
+      "meter_emitted": true,
+      "pruned_chars_saved": 22898
+    },
+    "deltas": {
+      "input_tokens_change_pct": -21.1,
+      "final_context_change_pct": -48.2,
+      "cost_change_pct": -29.3,
+      "early_clue_recall_gain": "False -> True",
+      "audit_reads_intact": true
+    }
+  }
+}

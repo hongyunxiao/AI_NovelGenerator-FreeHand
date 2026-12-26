@@ -12,6 +12,8 @@
 
 这是一个在本机运行的小说创作工作台。你可以手工编写，也可以让 AI 协助生成，再审阅、修改并保存结果。人物、势力、关系和故事规划与正文放在同一个项目中，创作进度会提示下一步。
 
+> **FreeHand 前沿模型优化分支说明**：本仓库基于上游 [YILING0013/AI_NovelGenerator](https://github.com/YILING0013/AI_NovelGenerator)（GNU AGPL v3.0），借鉴微软研究院 [microsoft/FreeHand](https://github.com/microsoft/FreeHand) 理念，新增了面向 Gemini Neon 等前沿模型的 **FreeHand 模式**（极简环境提示、每轮 Turn Meter 计量表、5 家客户端签名安全的 `manage_context` 上下文自裁剪、整章前文读取与 7 套精简预设流），同时 100% 保留原有 Classic 模式兼容弱模型。详见 [FreeHand 优化与评测报告](FREEHAND_OPTIMIZATION_REPORT.md)。
+
 在项目开发期间的生成流程测试中，特别感谢 [LINUX DO 社区](https://linux.do/) 的佬友们提供公益站资源。
 
 

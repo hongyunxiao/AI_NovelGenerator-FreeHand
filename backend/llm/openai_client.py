@@ -381,8 +381,11 @@ class OpenAICompatibleClient(BaseLLMClient):
         """从响应中提取 Token 用量。"""
         if usage is None:
             return TokenUsage()
+        details = getattr(usage, "prompt_tokens_details", None)
+        cached_t = getattr(details, "cached_tokens", 0) or 0
         return TokenUsage(
             input_tokens=getattr(usage, "prompt_tokens", 0) or 0,
+            cached_input_tokens=cached_t,
             output_tokens=getattr(usage, "completion_tokens", 0) or 0,
             total_tokens=getattr(usage, "total_tokens", 0) or 0,
         )

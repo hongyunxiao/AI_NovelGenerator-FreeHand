@@ -31,8 +31,14 @@ class ResponsesClient(OpenAICompatibleClient):
     def _extract_usage(usage: Any) -> TokenUsage:
         if usage is None:
             return TokenUsage()
-        return TokenUsage(input_tokens=usage.input_tokens, output_tokens=usage.output_tokens,
-                          total_tokens=usage.total_tokens)
+        details = getattr(usage, "input_tokens_details", None)
+        cached_t = getattr(details, "cached_tokens", 0) or 0
+        return TokenUsage(
+            input_tokens=usage.input_tokens,
+            cached_input_tokens=cached_t,
+            output_tokens=usage.output_tokens,
+            total_tokens=usage.total_tokens,
+        )
 
     def _check_response(self, response: Any, model: str) -> None:
         """拒绝截断、失败和拒答结果，避免把半段生成内容当成成功。"""

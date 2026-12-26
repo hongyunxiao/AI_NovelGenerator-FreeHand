@@ -36,7 +36,7 @@ export type FlowNodeType = (typeof FLOW_NODE_TYPES)[number];
 
 /** 资料整理节点中随方案修订保存的技能。 */
 export interface AgentSkill { id: string; name: string; description: string; instructions: string }
-export const AGENT_TOOLS = ["get_scope", "list_directory", "search_entities", "search_book", "read_entity", "read_volume_state", "read_previous", "load_skill"] as const;
+export const AGENT_TOOLS = ["get_scope", "list_directory", "search_entities", "search_book", "read_entity", "read_volume_state", "read_previous", "load_skill", "manage_context"] as const;
 /** AI 本轮查阅资料后提交的可审阅结果，不包含模型私有续接内容。 */
 export interface PreparedContextV1 {
   schema_version: 1;

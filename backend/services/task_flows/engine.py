@@ -245,7 +245,7 @@ async def execute_flow(
                             status = data.get("status", data.get("state", event.get("event")))
                             if status == "done" or "outputs" in data:
                                 outputs = data["outputs"]
-                                metadata.update({key: data[key] for key in ("usage", "model_calls", "usage_complete") if key in data})
+                                metadata.update({key: data[key] for key in ("usage", "model_calls", "usage_complete", "meter") if key in data})
                             else:
                                 yield {"event": "progress", "data": {**data, **metadata, "state": "running"}}
                     if outputs is None:

@@ -186,9 +186,11 @@ class ClaudeClient(BaseLLMClient):
         if usage is None:
             return TokenUsage()
         input_t = getattr(usage, "input_tokens", 0) or 0
+        cached_t = getattr(usage, "cache_read_input_tokens", 0) or 0
         output_t = getattr(usage, "output_tokens", 0) or 0
         return TokenUsage(
             input_tokens=input_t,
+            cached_input_tokens=cached_t,
             output_tokens=output_t,
             total_tokens=input_t + output_t,
         )

@@ -11,6 +11,7 @@ from pydantic import Field, ValidationError
 from backend.api.error_protocol import DomainApiError
 from backend.services.task_flows.contracts import Flow, FlowConflictError, FlowModel, FlowRef, FlowValidationError, PreviewRequest
 from backend.services.task_flows.defaults import builtin_flow
+from backend.services.task_flows.freehand_presets import freehand_preset_flow, list_freehand_presets
 from backend.services.task_flows import store as task_flow_store
 from backend.services.task_flows.registry import TASKS, validate_task_definition
 from backend.services.task_flows.preview import preview_task_flow
@@ -95,6 +96,44 @@ async def get_builtin_flow(task: str):
     try:
         return builtin_flow(task)
     except KeyError as exc:
+        raise _error(exc) from exc
+
+
+@router.get("/presets")
+async def get_freehand_presets():
+    """列出所有面向前沿模型的 FreeHand 精简任务流预设。"""
+    return {"presets": list_freehand_presets()}
+
+
+@router.get("/presets/{task}")
+async def get_freehand_preset(task: str):
+    """读取指定任务的 FreeHand 前沿模型预设方案（不自动写入用户配置）。"""
+    try:
+        return freehand_preset_flow(task)
+    except KeyError as exc:
+        raise _error(exc) from exc
+
+
+@router.post("/presets/{task}/activate")
+async def activate_freehand_preset(task: str):
+    """保存并将 FreeHand 前沿模型预设设为该任务的默认方案，原默认修订仍保留可随时切回。"""
+    try:
+        preset = freehand_preset_flow(task)
+        store = task_flow_store.flow_store()
+        store.get_default(task)
+        catalog = store.list_flows(task)
+        existing = next((row for row in catalog["flows"] if row["id"] == preset.id), None)
+        if existing is None:
+            saved = store.save(preset, 0)
+        else:
+            current = store.get(preset.id, existing["revision"])
+            if current.model_dump(mode="json", exclude={"revision"}) == preset.model_dump(mode="json", exclude={"revision"}):
+                saved = current
+            else:
+                saved = store.save(preset, existing["revision"])
+        result = store.set_default(task, saved.id, saved.revision)
+        return {"flow": saved, "default_ref": result["flow_ref"], "version": result["version"]}
+    except (KeyError, ValueError) as exc:
         raise _error(exc) from exc
 
 

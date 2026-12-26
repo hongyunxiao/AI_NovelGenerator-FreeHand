@@ -12,6 +12,8 @@ Turn a story idea into a world, volumes, arcs, scenes, and manuscript.
 
 AI Novel Generator is a writing workspace that runs on your computer. Write by hand or ask AI for a candidate, then review, edit, and save it. Characters, factions, relationships, story plans, and prose live in one project, with a progress panel to guide the next step.
 
+> **FreeHand Frontier-Model Optimization Fork**: Built on upstream [YILING0013/AI_NovelGenerator](https://github.com/YILING0013/AI_NovelGenerator) (GNU AGPL v3.0) and inspired by [microsoft/FreeHand](https://github.com/microsoft/FreeHand), this fork adds an opt-in **FreeHand harness mode** for frontier models (minimal ~200-word descriptive prompts, per-turn context/token/cost/time Meter, 5-provider signature-safe `manage_context` self-pruning, full-chapter prior reading, and 7 streamlined flow presets) while preserving 100% Classic backward compatibility. See [FREEHAND_OPTIMIZATION_REPORT.md](FREEHAND_OPTIMIZATION_REPORT.md) for test and benchmark results.
+
 Thanks to members of the [LINUX DO community](https://linux.do/) for providing community-run API resources that supported generation workflow testing during development.
 
 ## Watch the demo

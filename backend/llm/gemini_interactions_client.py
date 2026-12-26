@@ -76,9 +76,12 @@ class GeminiInteractionsClient(GeminiClient):
     def _extract_usage(usage: Any) -> TokenUsage:
         if usage is None:
             return TokenUsage()
-        return TokenUsage(input_tokens=usage.total_input_tokens or 0,
-                          output_tokens=(usage.total_output_tokens or 0) + (usage.total_thought_tokens or 0),
-                          total_tokens=usage.total_tokens or 0)
+        return TokenUsage(
+            input_tokens=usage.total_input_tokens or 0,
+            cached_input_tokens=getattr(usage, "total_cached_tokens", 0) or 0,
+            output_tokens=(usage.total_output_tokens or 0) + (usage.total_thought_tokens or 0),
+            total_tokens=usage.total_tokens or 0,
+        )
 
     def _check_interaction(self, response: Any, model: str, *, tools: bool = False) -> None:
         """只接受完成的响应，工具对话还允许等待工具结果。"""

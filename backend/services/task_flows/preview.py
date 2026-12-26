@@ -232,7 +232,8 @@ async def preview_task_flow(definition: dict[str, Any], scope: dict[str, Any],
         root = port_schema(node, output=True)
         agent_config = AgentNodeConfigV1.model_validate(node.config) if node.type == "agent" else None
         agent_preview = agent_config is not None and (
-            (agent_config.index_structural_context and flow.task in {"plan_arcs_by_ai", "plan_scenes_by_ai", "plan_chapters_by_ai"})
+            agent_config.harness_mode == "freehand"
+            or (agent_config.index_structural_context and flow.task in {"plan_arcs_by_ai", "plan_scenes_by_ai", "plan_chapters_by_ai"})
             or (agent_config.index_plot_children and flow.task in {"generate_volume_plot_by_ai", "generate_arc_plot_by_ai"})
             or agent_config.chapter_context_version == 1
         )
