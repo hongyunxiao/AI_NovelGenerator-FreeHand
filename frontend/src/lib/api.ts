@@ -7,7 +7,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8200";
  * Returns: 无。
  */
 function notifySavedPath(path: string): void {
-  if (!path.includes("/assistant/") && !/\/(read|preview|check)$/.test(path) && /^\/api\/(novels|volumes|arcs|scenes|chapters|chapter-records|foreshadowings|characters|character-facts|character-relation-facts|item-facts|factions|locations|items|world-rules|character-relations|faction-relations|character-faction-bindings|character-volume-states|faction-volume-states)(?:\/|$)/.test(path)) {
+  if (!path.includes("/assistant/") && !/\/(read|preview|preview-text|check)$/.test(path) && /^\/api\/(novels|book-import|volumes|arcs|scenes|chapters|chapter-records|foreshadowings|characters|character-facts|character-relation-facts|item-facts|factions|locations|items|world-rules|character-relations|faction-relations|character-faction-bindings|character-volume-states|faction-volume-states)(?:\/|$)/.test(path)) {
     const novelId = path.match(/\/(?:novel|novels)\/([0-9a-f]{24})(?:\/|\?|$)/)?.[1];
     notifyResourceChange({ path, novelId, source: "manual" });
   }

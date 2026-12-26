@@ -29,6 +29,7 @@ from backend.api.default_routers.runtime_router import router as runtime_router
 from backend.api.default_routers.task_flow_router import router as task_flow_router
 from backend.api.default_routers.assistant_router import router as assistant_router
 from backend.api.default_routers.novel_router import router as novel_router
+from backend.api.default_routers.book_import_router import router as book_import_router
 from backend.api.default_routers.initialization_router import (
     router as initialization_router,
 )
@@ -188,6 +189,7 @@ async def startup_status():
 app.mount("/static/covers", StaticFiles(directory=str(COVERS_DIR), check_dir=False), name="static_covers")
 
 app.include_router(novel_router)
+app.include_router(book_import_router)
 app.include_router(initialization_router)
 app.include_router(volume_router)
 app.include_router(arc_router)

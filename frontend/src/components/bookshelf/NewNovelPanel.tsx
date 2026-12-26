@@ -7,6 +7,8 @@ import { Button } from "@heroui/react";
 import AICreateStepper from "./AICreateStepper";
 import { RetainedViewActive, RetainedViews } from "@/components/layout/RetainedViews";
 import NovelForm from "./NovelForm";
+import TxtBookImportPanel from "./TxtBookImportPanel";
+import type { BookImportApplyResponse } from "@/types/bookImport";
 import type { AICreateCandidateEnvelopeV1, AICreateGenerationInput, WritingDraft } from "@/types/novel";
 import { saveWritingDraft } from "@/lib/writingDraft";
 
@@ -15,7 +17,7 @@ interface NewNovelPanelProps {
   onCancel: () => void;
 }
 
-type CreateMode = "manual" | "ai";
+type CreateMode = "manual" | "ai" | "import";
 
 export default function NewNovelPanel({ onCreated, onCancel }: NewNovelPanelProps) {
   const t = useTranslations("create");
@@ -31,6 +33,7 @@ export default function NewNovelPanel({ onCreated, onCancel }: NewNovelPanelProp
   const tabId = useId();
   const manualTabRef = useRef<HTMLButtonElement>(null);
   const aiTabRef = useRef<HTMLButtonElement>(null);
+  const importTabRef = useRef<HTMLButtonElement>(null);
 
   const handleCancel = () => {
     // 返回动作先取消当前 AI 流，再由父级卸载面板，避免同一事件循环内收到迟到终态。
@@ -74,13 +77,22 @@ export default function NewNovelPanel({ onCreated, onCancel }: NewNovelPanelProp
 
   const selectMode = (mode: CreateMode) => {
     setCreateMode(mode);
-    (mode === "manual" ? manualTabRef : aiTabRef).current?.focus();
+    const refMap = { manual: manualTabRef, ai: aiTabRef, import: importTabRef };
+    refMap[mode].current?.focus();
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    selectMode(createMode === "manual" ? "ai" : "manual");
+    const order: CreateMode[] = ["manual", "ai", "import"];
+    const idx = order.indexOf(createMode);
+    const nextIdx = event.key === "ArrowRight" ? (idx + 1) % order.length : (idx - 1 + order.length) % order.length;
+    selectMode(order[nextIdx]);
+  };
+
+  const handleTxtImported = (result: BookImportApplyResponse) => {
+    onCreated(result.novel_id);
+    router.push(`/${locale}/writing/${result.novel_id}`);
   };
 
   const handleManualCreated = (novelId: string, coverUploadFailed: boolean) => {
@@ -135,6 +147,22 @@ export default function NewNovelPanel({ onCreated, onCancel }: NewNovelPanelProp
           >
             {t("tabAI")}
           </button>
+          <button
+            ref={importTabRef}
+            id={`${tabId}-import-tab`}
+            type="button"
+            role="tab"
+            aria-selected={createMode === "import"}
+            aria-controls={`${tabId}-import-panel`}
+            tabIndex={createMode === "import" ? 0 : -1}
+            className={`min-h-11 rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 ${
+              createMode === "import" ? "bg-accent text-accent-foreground" : "text-muted hover:text-foreground"
+            }`}
+            onClick={() => selectMode("import")}
+            onKeyDown={handleTabKeyDown}
+          >
+            {t("tabImport")}
+          </button>
         </div>
       </header>
 
@@ -148,6 +176,15 @@ export default function NewNovelPanel({ onCreated, onCancel }: NewNovelPanelProp
             className="h-full min-h-0"
           >
             <NovelForm defaults={{}} onCreated={handleManualCreated} />
+          </div>
+        ) : createMode === "import" ? (
+          <div
+            id={`${tabId}-import-panel`}
+            role="tabpanel"
+            aria-labelledby={`${tabId}-import-tab`}
+            className="h-full min-h-0"
+          >
+            <TxtBookImportPanel onImported={handleTxtImported} />
           </div>
         ) : (
           <div
